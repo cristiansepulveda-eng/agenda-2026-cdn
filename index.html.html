@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agenda 2026 — CDN Sercotec Concepción</title>
+<style>
+:root {
+  --font-sans: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  --bg-primary: #ffffff;
+  --bg-secondary: #f5f5f0;
+  --bg-tertiary: #eeeee8;
+  --text-primary: #1a1a1a;
+  --text-secondary: #6b6b65;
+  --text-tertiary: #9c9c95;
+  --border-light: rgba(0,0,0,0.08);
+  --border-mid: rgba(0,0,0,0.15);
+  --radius-md: 8px;
+  --radius-lg: 12px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-primary: #1a1a1a;
+    --bg-secondary: #2a2a28;
+    --bg-tertiary: #333330;
+    --text-primary: #e8e8e0;
+    --text-secondary: #a0a098;
+    --text-tertiary: #707068;
+    --border-light: rgba(255,255,255,0.06);
+    --border-mid: rgba(255,255,255,0.12);
+  }
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: var(--font-sans); background: var(--bg-tertiary); color: var(--text-primary); min-height: 100vh; padding: 24px; }
+.page { max-width: 1100px; margin: 0 auto; background: var(--bg-primary); border-radius: var(--radius-lg); padding: 32px 28px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+.header { padding: 0 0 16px; border-bottom: 2px solid var(--text-primary); margin-bottom: 20px; }
+.header-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+.header h1 { font-size: 22px; font-weight: 600; line-height: 1.3; }
+.header p { font-size: 13px; color: var(--text-secondary); margin-top: 4px; line-height: 1.5; }
+.logo-area { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-secondary); text-align: right; line-height: 1.4; white-space: nowrap; }
+.meta-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 20px; }
+.meta-card { background: var(--bg-secondary); border-radius: var(--radius-md); padding: 12px 16px; }
+.meta-label { font-size: 10px; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; }
+.meta-value { font-size: 22px; font-weight: 600; color: var(--text-primary); margin-top: 2px; }
+.meta-sub { font-size: 11px; color: var(--text-secondary); }
+.filter-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; }
+.filter-btn { font-size: 11px; padding: 5px 12px; border-radius: 20px; border: 1px solid var(--border-mid); background: none; color: var(--text-secondary); cursor: pointer; transition: all 0.15s; font-family: inherit; }
+.filter-btn:hover { background: var(--bg-secondary); color: var(--text-primary); }
+.filter-btn.active { background: var(--text-primary); color: var(--bg-primary); border-color: var(--text-primary); }
+.legend { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 20px; }
+.legend-item { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--text-secondary); }
+.legend-dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+.timeline { overflow-x: auto; }
+.months-row { display: grid; grid-template-columns: 180px repeat(10, 1fr); gap: 0; }
+.m-label { padding: 8px 4px; font-size: 11px; text-align: center; color: var(--text-tertiary); font-weight: 600; border-bottom: 2px solid var(--border-mid); }
+.m-label:first-child { text-align: left; padding-left: 12px; }
+.section { margin-top: 0; }
+.section-title { font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 14px 12px 6px; color: var(--text-secondary); background: var(--bg-secondary); border-bottom: 0.5px solid var(--border-light); }
+.activity-row { display: grid; grid-template-columns: 180px repeat(10, 1fr); gap: 0; min-height: 34px; align-items: center; border-bottom: 0.5px solid var(--border-light); transition: background 0.1s; }
+.activity-row:hover { background: var(--bg-secondary); }
+.act-name { font-size: 11.5px; color: var(--text-primary); padding: 6px 8px 6px 12px; line-height: 1.35; }
+.act-cell { position: relative; height: 100%; display: flex; align-items: center; }
+.bar { height: 16px; border-radius: 3px; width: calc(100% - 3px); margin: 0 1.5px; opacity: 0.82; transition: opacity 0.15s, transform 0.15s; }
+.bar:hover { opacity: 1; transform: scaleY(1.2); }
+.bar-enc { background: #185FA5; }
+.bar-gen { background: #993556; }
+.bar-sus { background: #1D9E75; }
+.bar-dig { background: #7F77DD; }
+.bar-fin { background: #D85A30; }
+.bar-form { background: #639922; }
+.bar-hito { background: #BA7517; }
+.bar-int { background: #888780; }
+.bar-equipo { background: #5F5E5A; }
+.bar-dashed { opacity: 0.5; border: 1.5px dashed; background: transparent !important; }
+.bar-dashed.bar-enc { border-color: #185FA5; }
+.bar-dashed.bar-fin { border-color: #D85A30; }
+.hito-marker { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 14px; height: 14px; background: #BA7517; clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); }
+.note { font-size: 11px; color: var(--text-tertiary); margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--border-light); line-height: 1.6; }
+.print-only { display: none; }
+@media print {
+  body { background: #fff; padding: 0; }
+  .page { box-shadow: none; padding: 16px; }
+  .filter-row { display: none; }
+  .print-only { display: block; }
+  .activity-row:hover { background: none; }
+  .bar:hover { transform: none; }
+}
+@media (max-width: 768px) {
+  .page { padding: 16px 12px; }
+  .months-row, .activity-row { grid-template-columns: 130px repeat(10, 1fr); }
+  .act-name { font-size: 10.5px; padding-left: 6px; }
+  .header h1 { font-size: 18px; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="header">
+  <div class="header-top">
+    <div>
+      <h1>Agenda 2026: hoja de ruta para la articulación territorial</h1>
+      <p>Centro de Desarrollo de Negocios Sercotec Concepción — actividades confirmadas y en planificación</p>
+    </div>
+    <div class="logo-area">Centro de Negocios<br>Sercotec Concepción</div>
+  </div>
+</div>
+
+<div class="meta-row">
+  <div class="meta-card"><div class="meta-label">Actividades</div><div class="meta-value">23</div><div class="meta-sub">programadas 2026</div></div>
+  <div class="meta-card"><div class="meta-label">Meta clientes</div><div class="meta-value">550</div><div class="meta-sub">asesorados en periodo</div></div>
+  <div class="meta-card"><div class="meta-label">Encadenamientos</div><div class="meta-value">3</div><div class="meta-sub">proyectos activos</div></div>
+  <div class="meta-card"><div class="meta-label">Aumento ventas</div><div class="meta-value">$2.244M</div><div class="meta-sub">meta en pesos</div></div>
+  <div class="meta-card"><div class="meta-label">Empleos</div><div class="meta-value">73</div><div class="meta-sub">formales generados</div></div>
+</div>
+
+<div class="filter-row">
+  <button class="filter-btn active" onclick="filterAll(this)">Todas</button>
+  <button class="filter-btn" onclick="filterCat(this,'enc')">Encadenamiento</button>
+  <button class="filter-btn" onclick="filterCat(this,'gen')">Género</button>
+  <button class="filter-btn" onclick="filterCat(this,'dig')">Digital / IA</button>
+  <button class="filter-btn" onclick="filterCat(this,'fin')">Hab. financiera</button>
+  <button class="filter-btn" onclick="filterCat(this,'form')">Formación</button>
+  <button class="filter-btn" onclick="filterCat(this,'sus')">Sustentabilidad</button>
+  <button class="filter-btn" onclick="filterCat(this,'hito')">Hitos</button>
+  <button class="filter-btn" onclick="filterCat(this,'int')">Internacionalización</button>
+</div>
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:#185FA5"></div>Encadenamiento</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#993556"></div>Género</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#1D9E75"></div>Sustentabilidad</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#7F77DD"></div>Digital / IA</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#D85A30"></div>Hab. financiera</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#639922"></div>Formación</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#BA7517"></div>Hito comunicacional</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#888780"></div>Internacionalización</div>
+</div>
+
+<div class="timeline">
+
+  <div class="months-row">
+    <div class="m-label">Actividad</div>
+    <div class="m-label">Mar</div>
+    <div class="m-label">Abr</div>
+    <div class="m-label">May</div>
+    <div class="m-label">Jun</div>
+    <div class="m-label">Jul</div>
+    <div class="m-label">Ago</div>
+    <div class="m-label">Sep</div>
+    <div class="m-label">Oct</div>
+    <div class="m-label">Nov</div>
+    <div class="m-label">Dic</div>
+  </div>
+
+  <!-- ENCADENAMIENTO PRODUCTIVO -->
+  <div class="section"><div class="section-title">Encadenamiento productivo y ecosistema</div></div>
+
+  <div class="activity-row" data-cat="enc">
+    <div class="act-name">Mentorías Crea Empresas INACAP (41 cupos)</div>
+    <div class="act-cell"><div class="bar bar-enc"></div></div>
+    <div class="act-cell"><div class="bar bar-enc"></div></div>
+    <div class="act-cell"><div class="bar bar-enc"></div></div>
+    <div class="act-cell"><div class="bar bar-enc"></div></div>
+    <div class="act-cell"><div class="bar bar-enc"></div></div>
+    <div class="act-cell"><div class="bar bar-enc"></div></div>
+    <div class="act-cell"><div class="bar bar-enc"></div></div>
+    <div class="act-cell"><div class="bar bar-enc"></div></div>
+    <div class="act-cell"><div class="bar bar-enc"></div></div>
+    <div class="act-cell"><div class="bar bar-enc"></div></div>
+  </div>
+
+  <div class="activity-row" data-cat="enc">
+    <div class="act-name">Prog. Des. Proveedores CDN/INACAP-Masisa</div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"><div class="bar bar-enc"></div></div>
+    <div class="act-cell"><div class="bar bar-enc"></div></div>
+    <div class="act-cell"><div class="bar bar-enc"></div></div>
+    <div class="act-cell"><div class="bar bar-enc"></div></div>
+    <div class="act-cell"><div class="bar bar-enc"></div></div>
+    <div class="act-cell"><div class="bar bar-enc"></div></div>
+    <div class="act-cell"><div class="bar bar-enc"></div></div>
+  </div>
+
+  <div class="activity-row" data-cat="enc">
+    <div class="act-name">Prog. Des. Proveedores CDN/Oxiquim-Colbún</div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"><div class="bar bar-enc"></div></div>
+    <div class="act-cell"><div class="bar bar-enc"></div></div>
+    <div class="act-cell"><div class="bar bar-enc"></div></div>
+    <div class="act-cell"><div class="bar bar-enc"></div></div>
+    <div class="act-cell"><div class="bar bar-enc"></div></div>
+    <div class="act-cell"><div class="bar bar-enc"></div></div>
+    <div class="act-cell"></div>
+  </div>
+
+  <div class="activity-row" data-cat="enc">
+    <div class="act-name">Seminario encadenamientos gran industria</div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"><div class="bar bar-enc"></div></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+  </div>
+
+
+  <!-- SUSTENTABILIDAD -->
+  <div class="section"><div class="section-title">Sustentabilidad e innovación</div></div>
+
+  <div class="activity-row" data-cat="sus">
+    <div class="act-name">Bienestar Empresarial Sostenible CDN-USS</div>
+    <div class="act-cell"></div>
+    <div class="act-cell"><div class="bar bar-sus"></div></div>
+    <div class="act-cell"><div class="bar bar-sus"></div></div>
+    <div class="act-cell"><div class="bar bar-sus"></div></div>
+    <div class="act-cell"><div class="bar bar-sus"></div></div>
+    <div class="act-cell"><div class="bar bar-sus"></div></div>
+    <div class="act-cell"><div class="bar bar-sus"></div></div>
+    <div class="act-cell"><div class="bar bar-sus"></div></div>
+    <div class="act-cell"><div class="bar bar-sus"></div></div>
+    <div class="act-cell"></div>
+  </div>
+
+  <div class="activity-row" data-cat="sus">
+    <div class="act-name">L-CETAL ImpulsaFood Biobío (alimentos)</div>
+    <div class="act-cell"></div>
+    <div class="act-cell"><div class="bar bar-sus"></div></div>
+    <div class="act-cell"><div class="bar bar-sus"></div></div>
+    <div class="act-cell"><div class="bar bar-sus"></div></div>
+    <div class="act-cell"><div class="bar bar-sus"></div></div>
+    <div class="act-cell"><div class="bar bar-sus"></div></div>
+    <div class="act-cell"><div class="bar bar-sus"></div></div>
+    <div class="act-cell"><div class="bar bar-sus"></div></div>
+    <div class="act-cell"><div class="bar bar-sus"></div></div>
+    <div class="act-cell"></div>
+  </div>
+
+  <!-- FORMACIÓN Y ACADEMIAS -->
+  <div class="section"><div class="section-title">Formación empresarial y academias</div></div>
+
+  <div class="activity-row" data-cat="form">
+    <div class="act-name">Academia Empresarial 1.0</div>
+    <div class="act-cell"></div>
+    <div class="act-cell"><div class="bar bar-form"></div></div>
+    <div class="act-cell"><div class="bar bar-form"></div></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+  </div>
+
+  <div class="activity-row" data-cat="form">
+    <div class="act-name">Academia Empresarial 2.0</div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"><div class="bar bar-form"></div></div>
+    <div class="act-cell"><div class="bar bar-form"></div></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+  </div>
+
+  <div class="activity-row" data-cat="gen">
+    <div class="act-name">Academia Mujeres Empresarias V1</div>
+    <div class="act-cell"></div>
+    <div class="act-cell"><div class="bar bar-gen"></div></div>
+    <div class="act-cell"><div class="bar bar-gen"></div></div>
+    <div class="act-cell"><div class="bar bar-gen"></div></div>
+    <div class="act-cell"><div class="bar bar-gen"></div></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+  </div>
+
+  <div class="activity-row" data-cat="gen">
+    <div class="act-name">Academia Mujeres Empresarias V2</div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"><div class="bar bar-gen"></div></div>
+    <div class="act-cell"><div class="bar bar-gen"></div></div>
+    <div class="act-cell"></div>
+  </div>
+
+  <div class="activity-row" data-cat="int">
+    <div class="act-name">Academia de importación</div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"><div class="bar bar-int"></div></div>
+    <div class="act-cell"><div class="bar bar-int"></div></div>
+    <div class="act-cell"></div>
+  </div>
+
+  <div class="activity-row" data-cat="form">
+    <div class="act-name">Formalización emprendedores Crea Empresas INACAP</div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"><div class="bar bar-form"></div></div>
+    <div class="act-cell"><div class="bar bar-form"></div></div>
+    <div class="act-cell"><div class="bar bar-form"></div></div>
+    <div class="act-cell"><div class="bar bar-form"></div></div>
+    <div class="act-cell"><div class="bar bar-form"></div></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+  </div>
+
+  <!-- TRANSFORMACIÓN DIGITAL E IA -->
+  <div class="section"><div class="section-title">Transformación digital e inteligencia artificial</div></div>
+
+  <div class="activity-row" data-cat="dig">
+    <div class="act-name">Seminario herramientas IA para Pymes</div>
+    <div class="act-cell"></div>
+    <div class="act-cell"><div class="bar bar-dig"></div></div>
+    <div class="act-cell"><div class="bar bar-dig"></div></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+  </div>
+
+  <div class="activity-row" data-cat="dig">
+    <div class="act-name">Academia IA presencial INACAP (25 cupos)</div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"><div class="bar bar-dig"></div></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+  </div>
+
+  <div class="activity-row" data-cat="dig">
+    <div class="act-name">Academia 3.0 — campañas de pago</div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"><div class="bar bar-dig"></div></div>
+    <div class="act-cell"><div class="bar bar-dig"></div></div>
+    <div class="act-cell"></div>
+  </div>
+
+  <!-- HABILITACIÓN FINANCIERA -->
+  <div class="section"><div class="section-title">Habilitación financiera</div></div>
+
+  <div class="activity-row" data-cat="fin">
+    <div class="act-name">Auditoría tributaria y gestión UBB</div>
+    <div class="act-cell"><div class="bar bar-fin"></div></div>
+    <div class="act-cell"><div class="bar bar-fin"></div></div>
+    <div class="act-cell"><div class="bar bar-fin"></div></div>
+    <div class="act-cell"><div class="bar bar-fin"></div></div>
+    <div class="act-cell"><div class="bar bar-fin"></div></div>
+    <div class="act-cell"><div class="bar bar-fin"></div></div>
+    <div class="act-cell"><div class="bar bar-fin"></div></div>
+    <div class="act-cell"><div class="bar bar-fin"></div></div>
+    <div class="act-cell"><div class="bar bar-fin"></div></div>
+    <div class="act-cell"><div class="bar bar-fin"></div></div>
+  </div>
+
+  <div class="activity-row" data-cat="fin">
+    <div class="act-name">Academia 3.0 — salud financiera</div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"><div class="bar bar-fin"></div></div>
+    <div class="act-cell"><div class="bar bar-fin"></div></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+  </div>
+
+  <!-- HITOS COMUNICACIONALES -->
+  <div class="section"><div class="section-title">Hitos comunicacionales</div></div>
+
+  <div class="activity-row" data-cat="hito">
+    <div class="act-name">◆ Convenio Oxiquim (firmado ene 2026)</div>
+    <div class="act-cell"><div class="hito-marker"></div></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+  </div>
+
+  <div class="activity-row" data-cat="hito">
+    <div class="act-name">◆ Lanzamiento PDP CDN-Oxiquim</div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"><div class="hito-marker"></div></div>
+    <div class="act-cell"><div class="hito-marker"></div></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+  </div>
+
+  <div class="activity-row" data-cat="hito">
+    <div class="act-name">◆ Feria Innovación y Encadenamiento CDN-Entel</div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"></div>
+    <div class="act-cell"><div class="hito-marker"></div></div>
+    <div class="act-cell"><div class="hito-marker"></div></div>
+    <div class="act-cell"></div>
+  </div>
+
+</div>
+
+<div class="note">
+  Fuente: Plan Estratégico y Operativo 2026, CDN Sercotec Concepción V2. Barras punteadas indican fecha estimada sujeta a confirmación. Diamantes (◆) representan hitos comunicacionales clave del período. Período de ejecución: marzo–diciembre 2026.
+</div>
+
+</div>
+
+<script>
+function filterAll(btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.activity-row').forEach(r => r.style.display = '');
+  document.querySelectorAll('.section').forEach(s => s.style.display = '');
+}
+function filterCat(btn, cat) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.activity-row').forEach(r => {
+    r.style.display = r.dataset.cat === cat ? '' : 'none';
+  });
+  document.querySelectorAll('.section').forEach(s => {
+    let next = s.nextElementSibling;
+    let vis = false;
+    while(next && !next.classList.contains('section')) {
+      if(next.classList.contains('activity-row') && next.style.display !== 'none') vis = true;
+      next = next.nextElementSibling;
+    }
+    s.style.display = vis ? '' : 'none';
+  });
+}
+</script>
+
+</body>
+</html>
